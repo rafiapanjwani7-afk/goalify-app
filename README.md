@@ -1,16 +1,37 @@
-# React + Vite
+# Goalify 🎯
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern and responsive personal goal tracker built with React and Supabase.
 
-Currently, two official plugins are available:
+## ✨ Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- User Authentication
+- Create Goals
+- Edit Goals
+- Delete Goals
+- Mark Goals as Completed
+- Goal Categories
+- Supabase Database
+- Responsive Design
+- SweetAlert2 Notifications
 
-## React Compiler
+## 🛠️ Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React.js
+- JavaScript
+- Supabase
+- Tailwind CSS
+- SweetAlert2
+- Font Awesome
 
-## Expanding the ESLint configuration
+## 🚀 Live Demo
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+https://goalify-app-xi.vercel.app/
+
+## 📸 Screenshots
+
+Add your Login, Signup and Dashboard screenshots here.
+
+## 👩‍💻 Author
+
+Rafia Panjwani
+Frontend Developer | UI Designer
