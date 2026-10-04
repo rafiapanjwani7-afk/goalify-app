@@ -3,9 +3,23 @@ import React, { useEffect, useState } from 'react'
 import Swal from 'sweetalert2'
 import Navbar from '../components/Navbar'
 import AuthPage from '../components/AuthPage'
-import { supabase } from '../supabase'
+import { supabase } from '../supabase.js'
 
 const Goalify = () => {
+  const swalTheme = {
+  background: '#FFF8F2',
+  color: '#2B211C',
+  confirmButtonColor: '#D9833E',
+  cancelButtonColor: '#E7DDD6',
+  buttonsStyling: true,
+  customClass: {
+    popup: 'goalify-swal-popup',
+    title: 'goalify-swal-title',
+    htmlContainer: 'goalify-swal-text',
+    confirmButton: 'goalify-swal-confirm',
+    cancelButton: 'goalify-swal-cancel',
+  },
+}
   // =========================
   // Goal States
   // =========================
@@ -82,6 +96,7 @@ const Goalify = () => {
         title: 'Unable to Load Goals',
         text: error.message,
         confirmButtonColor: '#d9833e',
+        customClass: swalTheme.customClass,
       })
 
       return
@@ -119,125 +134,241 @@ const Goalify = () => {
     })
   }
 
-  // =========================
-  // Signup
-  // =========================
-  const handleSignup = async (e) => {
-    e.preventDefault()
+  // const handleSignup = async (e) => {
+  //   e.preventDefault()
 
-    if (
-      !authData.name.trim() ||
-      !authData.email.trim() ||
-      !authData.password
-    ) {
-      Swal.fire({
-        icon: 'warning',
-        title: 'Missing Information',
-        text: 'Please fill all fields.',
-        confirmButtonColor: '#d9833e',
-      })
+  //   if (
+  //     !authData.name.trim() ||
+  //     !authData.email.trim() ||
+  //     !authData.password
+  //   ) {
+  //     Swal.fire({
+  //       icon: 'warning',
+  //       title: 'Missing Information',
+  //       text: 'Please fill all fields.',
+  //       confirmButtonColor: '#d9833e',
+  //     })
 
-      return
-    }
+  //     return
+  //   }
 
-    try {
-      setSaving(true)
+  //   try {
+  //     setSaving(true)
 
-      const { data, error } = await supabase.auth.signUp({
-        email: authData.email.trim(),
-        password: authData.password,
-        options: {
-          data: {
-            full_name: authData.name.trim(),
-          },
-        },
-      })
+  //     const { data, error } = await supabase.auth.signUp({
+  //       email: authData.email.trim(),
+  //       password: authData.password,
+  //       options: {
+  //         data: {
+  //           full_name: authData.name.trim(),
+  //         },
+  //       },
+  //     })
 
-      if (error) throw error
+  //     if (error) throw error
 
-      if (data.session) {
-        setUser(data.user)
-      }
+  //     if (data.session) {
+  //       setUser(data.user)
+  //     }
 
-      Swal.fire({
-        icon: 'success',
-        title: 'Account Created!',
-        text: data.session
-          ? 'Welcome to Goalify.'
-          : 'Please check your email to verify your account.',
-        confirmButtonColor: '#d9833e',
-      })
+  //     Swal.fire({
+  //       icon: 'success',
+  //       title: 'Account Created!',
+  //       text: data.session
+  //         ? 'Welcome to Goalify.'
+  //         : 'Please check your email to verify your account.',
+  //       confirmButtonColor: '#d9833e',
+  //     })
 
-      resetAuthData()
+  //     resetAuthData()
 
-      if (!data.session) {
-        setAuthMode('login')
-      }
-    } catch (error) {
-      Swal.fire({
-        icon: 'error',
-        title: 'Signup Failed',
-        text: error.message,
-        confirmButtonColor: '#d9833e',
-      })
-    } finally {
-      setSaving(false)
-    }
-  }
+  //     if (!data.session) {
+  //       setAuthMode('login')
+  //     }
+  //   } catch (error) {
+  //     Swal.fire({
+  //       icon: 'error',
+  //       title: 'Signup Failed',
+  //       text: error.message,
+  //       confirmButtonColor: '#d9833e',
+  //     })
+  //   } finally {
+  //     setSaving(false)
+  //   }
+  // }
+  // const handleLogin = async (e) => {
+  //   e.preventDefault()
 
-  // =========================
-  // Login
-  // =========================
-  const handleLogin = async (e) => {
-    e.preventDefault()
+  //   if (!authData.email.trim() || !authData.password) {
+  //     Swal.fire({
+  //       icon: 'warning',
+  //       title: 'Missing Information',
+  //       text: 'Please enter email and password.',
+  //       confirmButtonColor: '#d9833e',
+  //     })
 
-    if (!authData.email.trim() || !authData.password) {
-      Swal.fire({
-        icon: 'warning',
-        title: 'Missing Information',
-        text: 'Please enter email and password.',
-        confirmButtonColor: '#d9833e',
-      })
+  //     return
+  //   }
 
-      return
-    }
+  //   try {
+  //     setSaving(true)
 
-    try {
-      setSaving(true)
+  //     const { data, error } = await supabase.auth.signInWithPassword({
+  //       email: authData.email.trim(),
+  //       password: authData.password,
+  //     })
 
-      const { data, error } = await supabase.auth.signInWithPassword({
-        email: authData.email.trim(),
-        password: authData.password,
-      })
+  //     if (error) throw error
 
-      if (error) throw error
+  //     setUser(data.user)
 
-      setUser(data.user)
+  //     Swal.fire({
+  //       icon: 'success',
+  //       title: 'Welcome Back!',
+  //       text: 'You are successfully logged in.',
+  //       timer: 1500,
+  //       showConfirmButton: false,
+  //     })
 
-      Swal.fire({
-        icon: 'success',
-        title: 'Welcome Back!',
-        text: 'You are successfully logged in.',
-        timer: 1500,
-        showConfirmButton: false,
-      })
-
-      resetAuthData()
-    } catch (error) {
-      Swal.fire({
-        icon: 'error',
-        title: 'Login Failed',
-        text: error.message,
-        confirmButtonColor: '#d9833e',
-      })
-    } finally {
-      setSaving(false)
-    }
-  }
+  //     resetAuthData()
+  //   } catch (error) {
+  //     Swal.fire({
+  //       icon: 'error',
+  //       title: 'Login Failed',
+  //       text: error.message,
+  //       confirmButtonColor: '#d9833e',
+  //     })
+  //   } finally {
+  //     setSaving(false)
+  //   }
+  // }
 
   // =========================
   // Logout
   // =========================
+  
+  // =========================
+// Signup
+// =========================
+const handleSignup = async () => {
+  if (
+    !authData.name.trim() ||
+    !authData.email.trim() ||
+    !authData.password
+  ) {
+    Swal.fire({
+      icon: 'warning',
+      title: 'Missing Information',
+      text: 'Please fill all fields.',
+      confirmButtonColor: '#d9833e',
+      customClass: swalTheme.customClass,
+    })
+
+    return
+  }
+
+  try {
+    setSaving(true)
+
+    const { data, error } = await supabase.auth.signUp({
+      email: authData.email.trim(),
+      password: authData.password,
+      options: {
+        data: {
+          full_name: authData.name.trim(),
+        },
+      },
+    })
+
+    if (error) throw error
+
+    if (data.session) {
+      setUser(data.user)
+    }
+
+    Swal.fire({
+      icon: 'success',
+      title: 'Account Created!',
+      text: data.session
+        ? 'Welcome to Goalify.'
+        : 'Please check your email to verify your account.',
+      confirmButtonColor: '#d9833e',
+      customClass: swalTheme.customClass,
+    })
+
+    resetAuthData()
+
+    if (!data.session) {
+      setAuthMode('login')
+    }
+  } catch (error) {
+    console.error('Signup Error:', error)
+
+    Swal.fire({
+      icon: 'error',
+      title: 'Signup Failed',
+      text: error.message,
+      confirmButtonColor: '#d9833e',
+      customClass: swalTheme.customClass,
+    })
+  } finally {
+    setSaving(false)
+  }
+}
+
+// =========================
+// Login
+// =========================
+const handleLogin = async () => {
+  if (!authData.email.trim() || !authData.password) {
+    Swal.fire({
+      icon: 'warning',
+      title: 'Missing Information',
+      text: 'Please enter email and password.',
+      confirmButtonColor: '#d9833e',
+      customClass: swalTheme.customClass,
+    })
+
+    return
+  }
+
+  try {
+    setSaving(true)
+
+    const { data, error } =
+      await supabase.auth.signInWithPassword({
+        email: authData.email.trim(),
+        password: authData.password,
+      })
+
+    if (error) throw error
+
+    setUser(data.user)
+
+    Swal.fire({
+      icon: 'success',
+      title: 'Welcome Back!',
+      text: 'You are successfully logged in.',
+      timer: 1500,
+      showConfirmButton: false,
+      customClass: swalTheme.customClass,
+    })
+
+    resetAuthData()
+  } catch (error) {
+    console.error('Login Error:', error)
+
+    Swal.fire({
+      icon: 'error',
+      title: 'Login Failed',
+      text: error.message,
+      confirmButtonColor: '#d9833e',
+      customClass: swalTheme.customClass,
+    })
+  } finally {
+    setSaving(false)
+  }
+}
   const handleLogout = async () => {
     const result = await Swal.fire({
       icon: 'question',
@@ -247,6 +378,7 @@ const Goalify = () => {
       confirmButtonText: 'Logout',
       cancelButtonText: 'Cancel',
       confirmButtonColor: '#d9833e',
+      customClass: swalTheme.customClass,
     })
 
     if (!result.isConfirmed) return
@@ -258,6 +390,8 @@ const Goalify = () => {
         icon: 'error',
         title: 'Logout Failed',
         text: error.message,
+        confirmButtonColor: '#d9833e',
+        customClass: swalTheme.customClass,
       })
 
       return
@@ -280,6 +414,7 @@ const Goalify = () => {
         title: 'Goal Title Required',
         text: 'Please enter a goal title.',
         confirmButtonColor: '#d9833e',
+        customClass: swalTheme.customClass,
       })
 
       return
@@ -316,6 +451,7 @@ const Goalify = () => {
         text: 'Your new goal has been created.',
         timer: 1500,
         showConfirmButton: false,
+        customClass: swalTheme.customClass,
       })
     } catch (error) {
       Swal.fire({
@@ -323,6 +459,7 @@ const Goalify = () => {
         title: 'Unable to Add Goal',
         text: error.message,
         confirmButtonColor: '#d9833e',
+        customClass: swalTheme.customClass,
       })
     } finally {
       setSaving(false)
@@ -358,6 +495,7 @@ const Goalify = () => {
         title: 'Goal Title Required',
         text: 'Please enter a goal title.',
         confirmButtonColor: '#d9833e',
+        customClass: swalTheme.customClass,
       })
 
       return
@@ -391,6 +529,7 @@ const Goalify = () => {
         title: 'Goal Updated!',
         timer: 1500,
         showConfirmButton: false,
+        customClass: swalTheme.customClass,
       })
     } catch (error) {
       Swal.fire({
@@ -398,6 +537,7 @@ const Goalify = () => {
         title: 'Update Failed',
         text: error.message,
         confirmButtonColor: '#d9833e',
+        customClass: swalTheme.customClass,
       })
     } finally {
       setSaving(false)
@@ -416,6 +556,8 @@ const Goalify = () => {
       confirmButtonText: 'Delete',
       cancelButtonText: 'Cancel',
       confirmButtonColor: '#dc2626',
+      cancelButtonColor: '#d9833e',
+      customClass: swalTheme.customClass,
     })
 
     if (!result.isConfirmed) return
@@ -437,6 +579,7 @@ const Goalify = () => {
         text: 'Goal has been removed.',
         timer: 1200,
         showConfirmButton: false,
+        customClass: swalTheme.customClass,
       })
     } catch (error) {
       Swal.fire({
@@ -444,6 +587,7 @@ const Goalify = () => {
         title: 'Delete Failed',
         text: error.message,
         confirmButtonColor: '#d9833e',
+        customClass: swalTheme.customClass,
       })
     }
   }
@@ -474,6 +618,7 @@ const Goalify = () => {
         title: 'Something Went Wrong',
         text: error.message,
         confirmButtonColor: '#d9833e',
+        customClass: swalTheme.customClass,
       })
     }
   }
@@ -675,7 +820,7 @@ const Goalify = () => {
               className="lg:col-span-2"
             >
 
-              <div className="bg-white/85 backdrop-blur-xl border border-white rounded-3xl shadow-xl shadow-orange-900/5 p-6 sticky top-24">
+              <div className="bg-white/60 backdrop-blur-xl border border-white rounded-3xl shadow-xl shadow-orange-900/5 p-6 sticky top-24">
 
                 {/* Form Heading */}
                 <div className="flex items-center gap-3 mb-6">

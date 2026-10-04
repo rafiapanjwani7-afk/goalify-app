@@ -1,4 +1,81 @@
 @import "tailwindcss";
+
+/* =========================
+   GOALIFY SWEETALERT THEME
+========================= */
+
+.goalify-swal-popup {
+  border: 1px solid #F1DED0 !important;
+  border-radius: 28px !important;
+  box-shadow: 0 25px 70px rgba(107, 67, 42, 0.15) !important;
+  padding: 2rem !important;
+}
+
+.goalify-swal-title {
+  color: #2B211C !important;
+  font-weight: 900 !important;
+  font-size: 1.5rem !important;
+}
+
+.goalify-swal-text {
+  color: #786B63 !important;
+  font-size: 0.9rem !important;
+}
+
+.goalify-swal-confirm {
+  background: #D9833E !important;
+  border-radius: 14px !important;
+  padding: 12px 22px !important;
+  font-weight: 800 !important;
+  box-shadow: 0 8px 20px rgba(217, 131, 62, 0.2) !important;
+}
+
+.goalify-swal-confirm:hover {
+  background: #C97532 !important;
+}
+
+.goalify-swal-cancel {
+  background: #EDE5DF !important;
+  color: #6B5D54 !important;
+  border-radius: 14px !important;
+  padding: 12px 22px !important;
+  font-weight: 800 !important;
+}
+
+/* Success icon */
+.swal2-icon.swal2-success {
+  border-color: #D9833E !important;
+  color: #D9833E !important;
+}
+
+.swal2-icon.swal2-success [class^='swal2-success-line'] {
+  background-color: #D9833E !important;
+}
+
+.swal2-icon.swal2-success .swal2-success-ring {
+  border-color: rgba(217, 131, 62, 0.25) !important;
+}
+
+/* Warning icon */
+.swal2-icon.swal2-warning {
+  border-color: #E3A45F !important;
+  color: #D9833E !important;
+}
+
+/* Error icon */
+.swal2-icon.swal2-error {
+  border-color: #C96F61 !important;
+}
+
+.swal2-icon.swal2-error [class^='swal2-x-mark-line'] {
+  background-color: #C96F61 !important;
+}
+
+/* Question icon */
+.swal2-icon.swal2-question {
+  border-color: #D9833E !important;
+  color: #D9833E !important;
+}
 @keyframes authContent {
   from {
     opacity: 0;
