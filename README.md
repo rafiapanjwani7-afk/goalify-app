@@ -28,8 +28,7 @@ A modern and responsive personal goal tracker built with React and Supabase.
 https://goalify-app-xi.vercel.app/
 
 ## 📸 Screenshots
-
-Add your Login, Signup and Dashboard screenshots here.
+<img width="882" height="642" alt="image" src="https://github.com/user-attachments/assets/9d9e5d79-83aa-4d1f-8abe-8555303de05d" />
 
 ## 👩‍💻 Author
 
